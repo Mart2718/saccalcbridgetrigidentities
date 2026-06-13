@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trig Identity Practice · CalcBridge</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}]})"></script>
+<style>
+:root{
+  --teal:#0D5C73;--teal2:#1B7A96;--teal3:#0a3f52;
+  --orange:#D4622A;--gold:#E8A020;--yellow:#FFD166;
+  --bg:#F4F7F9;--text:#1A2A33;--muted:#5A7080;
+  --white:#ffffff;--green:#1a6b4a;--red:#b91c1c;
+  --border:#D0DDE5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+/* ── HERO ── */
+.hero{background:var(--teal3);color:white;padding:48px 20px 52px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 50px,rgba(255,255,255,.012) 50px,rgba(255,255,255,.012) 51px)}
+.hero-eyebrow{position:relative;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--yellow);opacity:.8;margin-bottom:10px}
+.hero-title{position:relative;font-family:'DM Serif Display',serif;font-size:clamp(26px,5vw,46px);color:white;line-height:1.1;margin-bottom:12px}
+.hero-title em{color:var(--yellow);font-style:italic}
+.hero-sub{position:relative;font-size:15px;color:rgba(255,255,255,.6);max-width:500px;margin:0 auto 24px;font-weight:300;line-height:1.75}
+.hero-rule{position:relative;display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px 20px;font-size:14px;color:rgba(255,255,255,.75)}
+.hero-rule strong{color:var(--yellow)}
+
+/* ── IDENTITY REFERENCE ── */
+.ref-section{background:white;border-bottom:1px solid var(--border)}
+.ref-toggle{width:100%;background:none;border:none;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;color:var(--teal3);text-align:left}
+.ref-toggle .chevron{font-size:16px;transition:transform .2s;color:var(--muted)}
+.ref-toggle.open .chevron{transform:rotate(180deg)}
+.ref-body{display:none;padding:0 20px 20px}
+.ref-body.open{display:block}
+.id-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:4px}
+.id-group{background:var(--bg);border-radius:10px;padding:14px}
+.id-group-title{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.tl{color:var(--teal2)}.or{color:var(--orange)}.go{color:var(--gold)}
+.id-row{font-size:13px;color:var(--text);padding:4px 0;border-bottom:1px solid var(--border);line-height:1.5}
+.id-row:last-child{border-bottom:none}
+.strategy-box{background:var(--teal3);border-radius:10px;padding:14px 16px;margin-top:12px}
+.strat-title{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--yellow);opacity:.8;margin-bottom:8px}
+.strat-steps{display:flex;gap:10px;flex-wrap:wrap}
+.strat-step{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:rgba(255,255,255,.8);flex:1;min-width:160px}
+.strat-num{width:22px;height:22px;border-radius:50%;background:var(--orange);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+
+/* ── PROGRESS BAR ── */
+.progress-bar-wrap{background:white;border-bottom:1px solid var(--border);padding:10px 20px;position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px}
+.prog-label{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.prog-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:3px;transition:width .4s}
+.prog-count{font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* ── PROBLEM CARDS ── */
+.problems{max-width:700px;margin:0 auto;padding:20px 16px 60px}
+.section-divider{display:flex;align-items:center;gap:12px;margin:28px 0 16px}
+.div-line{flex:1;height:1px;background:var(--border)}
+.div-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+.card{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.card-header{padding:16px 18px 14px;display:flex;align-items:flex-start;gap:14px}
+.card-num{width:30px;height:30px;border-radius:50%;background:var(--teal3);color:white;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.card-content{flex:1}
+.card-type{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card-claim{font-size:17px;color:var(--teal3);line-height:1.4}
+.card-buttons{padding:0 18px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.btn-hint{background:var(--bg);border:1.5px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s}
+.btn-hint:hover{border-color:var(--gold);color:var(--gold)}
+.btn-steps{background:var(--teal2);color:white;border:none;padding:7px 16px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
+.btn-steps:hover{background:var(--teal)}
+.btn-steps:disabled{background:var(--border);color:var(--muted);cursor:default}
+
+/* ── HINT BOX ── */
+.hint-box{display:none;margin:0 18px 10px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:10px 14px;font-size:13px;color:#92400e}
+.hint-box.show{display:block}
+
+/* ── STEPS REVEAL ── */
+.steps-reveal{display:none;margin:0 18px 14px}
+.steps-reveal.show{display:block}
+.step-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+.step-row:last-child{border-bottom:none}
+.step-eq{flex:1;font-size:15px;color:var(--text)}
+.step-id{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;padding:2px 8px;border-radius:6px;margin-top:3px}
+.id-recip{background:#e0f0f8;color:var(--teal2)}
+.id-pyth {background:#e8f5ef;color:var(--green)}
+.id-quot {background:#fff3e0;color:#c05e00}
+.id-alg  {background:#f3f0ff;color:#5b21b6}
+.id-def  {background:#fef2f2;color:var(--red)}
+
+/* ── SELF CHECK ── */
+.self-check{display:none;margin:0 18px 16px;padding:12px 14px;background:var(--bg);border-radius:10px}
+.self-check.show{display:block}
+.sc-label{font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px}
+.sc-btns{display:flex;gap:8px;flex-wrap:wrap}
+.sc-btn{padding:7px 14px;border-radius:8px;border:1.5px solid;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}
+.sc-got{border-color:var(--green);color:var(--green);background:white}
+.sc-got:hover,.sc-got.chosen{background:var(--green);color:white}
+.sc-almost{border-color:var(--gold);color:var(--gold);background:white}
+.sc-almost:hover,.sc-almost.chosen{background:var(--gold);color:white}
+.sc-need{border-color:var(--red);color:var(--red);background:white}
+.sc-need:hover,.sc-need.chosen{background:var(--red);color:white}
+
+/* ── RESULTS ── */
+.results-screen{display:none;max-width:700px;margin:0 auto;padding:0 16px 60px}
+.results-screen.show{display:block}
+.results-card{background:var(--teal3);border-radius:16px;padding:36px 28px;text-align:center;color:white}
+.res-title{font-family:'DM Serif Display',serif;font-size:28px;color:white;margin-bottom:10px}
+.res-sub{font-size:15px;color:rgba(255,255,255,.65);margin-bottom:24px;max-width:400px;margin-left:auto;margin-right:auto}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.res-stat{background:rgba(255,255,255,.1);border-radius:10px;padding:16px 8px}
+.res-num{font-family:'DM Serif Display',serif;font-size:28px;color:white}
+.res-lbl{font-size:11px;color:rgba(255,255,255,.6);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.btn-retry{background:white;color:var(--teal3);border:none;padding:12px 24px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px}
+
+/* ── FOOTER ── */
+.footer-cta{background:white;border-top:1px solid var(--border);padding:32px 20px;text-align:center}
+.footer-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--teal3);margin-bottom:8px}
+.footer-sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+.footer-link{display:inline-block;background:var(--orange);color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">CalcBridge · Diagnostic D · Problem 7</div>
+  <h1 class="hero-title">Trig <em>Identity</em> Practice</h1>
+  <p class="hero-sub">Quick recall and verification — the same skills tested in the diagnostic. Use the identity reference anytime.</p>
+  <div class="hero-rule"><strong>The rule:</strong> Work from <strong>one side only.</strong> Name each identity you use.</div>
+</section>
+
+<!-- IDENTITY REFERENCE (collapsible) -->
+<div class="ref-section">
+  <button class="ref-toggle" onclick="toggleRef(this)" aria-expanded="false">
+    <span>📋 Identity Quick Reference — tap to open</span>
+    <span class="chevron">▾</span>
+  </button>
+  <div class="ref-body" id="refBody">
+    <div class="id-groups">
+      <div class="id-group">
+        <div class="id-group-title tl">Reciprocal Identities</div>
+        <div class="id-row">$\csc\theta = \dfrac{1}{\sin\theta}$</div>
+        <div class="id-row">$\sec\theta = \dfrac{1}{\cos\theta}$</div>
+        <div class="id-row">$\cot\theta = \dfrac{1}{\tan\theta}$</div>
+      </div>
+      <div class="id-group">
+        <div class="id-group-title or">Pythagorean Identities</div>
+        <div class="id-row">$\sin^2\theta + \cos^2\theta = 1$</div>
+        <div class="id-row">$\tan^2\theta + 1 = \sec^2\theta$</div>
+        <div class="id-row">$1 + \cot^2\theta = \csc^2\theta$</div>
+      </div>
+      <div class="id-group">
+        <div class="id-group-title go">Quotient Identities</div>
+        <div class="id-row">$\tan\theta = \dfrac{\sin\theta}{\cos\theta}$</div>
+        <div class="id-row">$\cot\theta = \dfrac{\cos\theta}{\sin\theta}$</div>
+      </div>
+    </div>
+    <div class="strategy-box">
+      <div class="strat-title">Strategy: Work One Side Only</div>
+      <div class="strat-steps">
+        <div class="strat-step"><div class="strat-num">1</div><span>Pick the more complicated side. That's your starting expression.</span></div>
+        <div class="strat-step"><div class="strat-num">2</div><span>Convert everything to $\sin$ and $\cos$ — reciprocal and quotient identities are your tools.</span></div>
+        <div class="strat-step"><div class="strat-num">3</div><span>Simplify — combine fractions, cancel, and apply Pythagorean identities until you reach the other side.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-wrap">
+  <span class="prog-label">Progress</span>
+  <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  <span class="prog-count" id="progCount">0 / 6</span>
+</div>
+
+<!-- PROBLEMS -->
+<div class="problems" id="problemsSection">
+
+  <!-- PART 1: SIMPLIFY -->
+  <div class="section-divider"><div class="div-line"></div><div class="div-label">Part 1 — Simplify to a single trig function</div><div class="div-line"></div></div>
+
+  <!-- P1 -->
+  <div class="card" id="card-0">
+    <div class="card-header">
+      <div class="card-num">1</div>
+      <div class="card-content">
+        <div class="card-type">Simplify</div>
+        <div class="card-claim">$\dfrac{\cos\theta}{\csc\theta}$</div>
+      </div>
+    </div>
+    <div class="card-buttons">
+      <button class="btn-hint" onclick="showHint(0)">Hint</button>
+      <button class="btn-steps" id="step-btn-0" onclick="revealStep(0)">Show Step 1 →</button>
+    </div>
+    <div class="hint-box" id="hint-0">Replace $\csc\theta$ with its reciprocal form, then simplify.</div>
+    <div class="steps-reveal" id="steps-0"></div>
+    <div class="self-check" id="sc-0"></div>
+  </div>
+
+  <!-- P2 -->
+  <div class="card" id="card-1">
+    <div class="card-header">
+      <div class="card-num">2</div>
+      <div class="card-content">
+        <div class="card-type">Simplify</div>
+        <div class="card-claim">$\tan^2 x + 1 - \sec^2 x$</div>
+      </div>
+    </div>
+    <div class="card-buttons">
+      <button class="btn-hint" onclick="showHint(1)">Hint</button>
+      <button class="btn-steps" id="step-btn-1" onclick="revealStep(1)">Show Step 1 →</button>
+    </div>
+    <div class="hint-box" id="hint-1">Look at the Pythagorean identities — one of them tells you exactly what $\tan^2 x + 1$ equals.</div>
+    <div class="steps-reveal" id="steps-1"></div>
+    <div class="self-check" id="sc-1"></div>
+  </div>
+
+  <!-- P3 -->
+  <div class="card" id="card-2">
+    <div class="card-header">
+      <div class="card-num">3</div>
+      <div class="card-content">
+        <div class="card-type">Simplify</div>
+        <div class="card-claim">$\dfrac{\sin t}{\tan t}$</div>
+      </div>
+    </div>
+    <div class="card-buttons">
+      <button class="btn-hint" onclick="showHint(2)">Hint</button>
+      <button class="btn-steps" id="step-btn-2" onclick="revealStep(2)">Show Step 1 →</button>
+    </div>
+    <div class="hint-box" id="hint-2">Rewrite $\tan t$ as $\dfrac{\sin t}{\cos t}$, then divide.</div>
+    <div class="steps-reveal" id="steps-2"></div>
+    <div class="self-check" id="sc-2"></div>
+  </div>
+
+  <!-- PART 2: VERIFY -->
+  <div class="section-divider"><div class="div-line"></div><div class="div-label">Part 2 — Verify the identity (work one side only)</div><div class="div-line"></div></div>
+
+  <!-- P4 -->
+  <div class="card" id="card-3">
+    <div class="card-header">
+      <div class="card-num">4</div>
+      <div class="card-content">
+        <div class="card-type">Verify</div>
+        <div class="card-claim">$\cot\theta \cdot \sin\theta = \cos\theta$</div>
+      </div>
+    </div>
+    <div class="card-buttons">
+      <button class="btn-hint" onclick="showHint(3)">Hint</button>
+      <button class="btn-steps" id="step-btn-3" onclick="revealStep(3)">Show Step 1 →</button>
+    </div>
+    <div class="hint-box" id="hint-3">Start with the left side. Replace $\cot\theta$ with the quotient identity $\dfrac{\cos\theta}{\sin\theta}$.</div>
+    <div class="steps-reveal" id="steps-3"></div>
+    <div class="self-check" id="sc-3"></div>
+  </div>
+
+  <!-- P5 -->
+  <div class="card" id="card-4">
+    <div class="card-header">
+      <div class="card-num">5</div>
+      <div class="card-content">
+        <div class="card-type">Verify</div>
+        <div class="card-claim">$\sin t \cdot \sec t = \tan t$</div>
+      </div>
+    </div>
+    <div class="card-buttons">
+      <button class="btn-hint" onclick="showHint(4)">Hint</button>
+      <button class="btn-steps" id="step-btn-4" onclick="revealStep(4)">Show Step 1 →</button>
+    </div>
+    <div class="hint-box" id="hint-4">Start left side. Replace $\sec t$ using the reciprocal identity.</div>
+    <div class="steps-reveal" id="steps-4"></div>
+    <div class="self-check" id="sc-4"></div>
+  </div>
+
+  <!-- P6 -->
+  <div class="card" id="card-5">
+    <div class="card-header">
+      <div class="card-num">6</div>
+      <div class="card-content">
+        <div class="card-type">Verify</div>
+        <div class="card-claim">$\dfrac{1 - \cos^2\theta}{\sin\theta} = \sin\theta$</div>
+      </div>
+    </div>
+    <div class="card-buttons">
+      <button class="btn-hint" onclick="showHint(5)">Hint</button>
+      <button class="btn-steps" id="step-btn-5" onclick="revealStep(5)">Show Step 1 →</button>
+    </div>
+    <div class="hint-box" id="hint-5">The numerator $1 - \cos^2\theta$ is another form of a Pythagorean identity. What does it equal?</div>
+    <div class="steps-reveal" id="steps-5"></div>
+    <div class="self-check" id="sc-5"></div>
+  </div>
+
+</div>
+
+<!-- RESULTS SCREEN -->
+<div class="results-screen" id="resultsScreen">
+  <div class="results-card">
+    <div class="res-title" id="resTitle">Identity Check Complete</div>
+    <div class="res-sub" id="resSub">Here's how you did on your self-assessment.</div>
+    <div class="res-grid">
+      <div class="res-stat"><div class="res-num" id="resGot">—</div><div class="res-lbl">Got It</div></div>
+      <div class="res-stat"><div class="res-num" id="resAlmost">—</div><div class="res-lbl">Almost</div></div>
+      <div class="res-stat"><div class="res-num" id="resNeed">—</div><div class="res-lbl">Need Practice</div></div>
+    </div>
+    <button class="btn-retry" onclick="resetAll()">Try Again ↺</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-cta">
+  <div class="footer-title">Ready for the Full Diagnostic?</div>
+  <div class="footer-sub">Identity skills appear in Diagnostic D, Problem 7. If you can work through these, you're ready.</div>
+  <a href="DiagnosticD_Trigonometry.html" class="footer-link">Open Diagnostic D →</a>
+</div>
+
+<script>
+const PROBLEMS = [
+  {
+    steps: [
+      { eq: '$\\dfrac{\\cos\\theta}{\\csc\\theta}$', tag: 'Starting expression', cls: '' },
+      { eq: '$= \\cos\\theta \\cdot \\dfrac{1}{\\csc\\theta}$', tag: 'Rewrite division as multiplication', cls: 'id-alg' },
+      { eq: '$= \\cos\\theta \\cdot \\sin\\theta$', tag: 'Reciprocal identity: $\\frac{1}{\\csc\\theta} = \\sin\\theta$', cls: 'id-recip' },
+      { eq: '$= \\cos\\theta\\sin\\theta$ ✓', tag: 'Simplified', cls: 'id-alg' },
+    ]
+  },
+  {
+    steps: [
+      { eq: '$\\tan^2 x + 1 - \\sec^2 x$', tag: 'Starting expression', cls: '' },
+      { eq: '$= (\\tan^2 x + 1) - \\sec^2 x$', tag: 'Group the first two terms', cls: 'id-alg' },
+      { eq: '$= \\sec^2 x - \\sec^2 x$', tag: 'Pythagorean identity: $\\tan^2 x + 1 = \\sec^2 x$', cls: 'id-pyth' },
+      { eq: '$= 0$ ✓', tag: 'Simplified to a constant', cls: 'id-alg' },
+    ]
+  },
+  {
+    steps: [
+      { eq: '$\\dfrac{\\sin t}{\\tan t}$', tag: 'Starting expression', cls: '' },
+      { eq: '$= \\dfrac{\\sin t}{\\dfrac{\\sin t}{\\cos t}}$', tag: 'Quotient identity: $\\tan t = \\frac{\\sin t}{\\cos t}$', cls: 'id-quot' },
+      { eq: '$= \\sin t \\cdot \\dfrac{\\cos t}{\\sin t}$', tag: 'Rewrite: dividing by a fraction = multiply by its reciprocal', cls: 'id-alg' },
+      { eq: '$= \\cos t$ ✓', tag: 'Cancel $\\sin t$', cls: 'id-alg' },
+    ]
+  },
+  {
+    steps: [
+      { eq: '$\\cot\\theta \\cdot \\sin\\theta$', tag: 'Start: left side', cls: '' },
+      { eq: '$= \\dfrac{\\cos\\theta}{\\sin\\theta} \\cdot \\sin\\theta$', tag: 'Quotient identity: $\\cot\\theta = \\frac{\\cos\\theta}{\\sin\\theta}$', cls: 'id-quot' },
+      { eq: '$= \\dfrac{\\cos\\theta \\cdot \\sin\\theta}{\\sin\\theta}$', tag: 'Multiply', cls: 'id-alg' },
+      { eq: '$= \\cos\\theta$ ✓', tag: 'Cancel $\\sin\\theta$ — matches right side', cls: 'id-alg' },
+    ]
+  },
+  {
+    steps: [
+      { eq: '$\\sin t \\cdot \\sec t$', tag: 'Start: left side', cls: '' },
+      { eq: '$= \\sin t \\cdot \\dfrac{1}{\\cos t}$', tag: 'Reciprocal identity: $\\sec t = \\frac{1}{\\cos t}$', cls: 'id-recip' },
+      { eq: '$= \\dfrac{\\sin t}{\\cos t}$', tag: 'Multiply', cls: 'id-alg' },
+      { eq: '$= \\tan t$ ✓', tag: 'Quotient identity: $\\frac{\\sin t}{\\cos t} = \\tan t$ — matches right side', cls: 'id-quot' },
+    ]
+  },
+  {
+    steps: [
+      { eq: '$\\dfrac{1 - \\cos^2\\theta}{\\sin\\theta}$', tag: 'Start: left side', cls: '' },
+      { eq: '$= \\dfrac{\\sin^2\\theta}{\\sin\\theta}$', tag: 'Pythagorean identity: $1 - \\cos^2\\theta = \\sin^2\\theta$', cls: 'id-pyth' },
+      { eq: '$= \\sin\\theta$ ✓', tag: 'Cancel one factor of $\\sin\\theta$ — matches right side', cls: 'id-alg' },
+    ]
+  },
+];
+
+let stepIndex = [0,0,0,0,0,0];
+let selfChecks = [null,null,null,null,null,null];
+let completed = 0;
+
+function toggleRef(btn) {
+  const body = document.getElementById('refBody');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  btn.setAttribute('aria-expanded', String(!isOpen));
+  if (!isOpen) {
+    setTimeout(() => {
+      if (window.renderMathInElement) renderMathInElement(body, {delimiters:[{left:'$',right:'$',display:false}]});
+    }, 50);
+  }
+}
+
+function showHint(i) {
+  const h = document.getElementById('hint-' + i);
+  h.classList.add('show');
+}
+
+function revealStep(i) {
+  const p = PROBLEMS[i];
+  const si = stepIndex[i];
+  const wrap = document.getElementById('steps-' + i);
+  wrap.classList.add('show');
+
+  if (si === 0) wrap.innerHTML = '';
+
+  const step = p.steps[si];
+  const row = document.createElement('div');
+  row.className = 'step-row';
+  row.innerHTML = `<div class="step-eq">${step.eq}</div><span class="step-id ${step.cls}">${step.tag}</span>`;
+  wrap.appendChild(row);
+
+  if (window.renderMathInElement) renderMathInElement(row, {delimiters:[{left:'$',right:'$',display:false}]});
+
+  stepIndex[i]++;
+
+  const btn = document.getElementById('step-btn-' + i);
+  if (stepIndex[i] < p.steps.length) {
+    btn.textContent = `Show Step ${stepIndex[i] + 1} →`;
+  } else {
+    btn.textContent = 'All steps shown';
+    btn.disabled = true;
+    showSelfCheck(i);
+  }
+}
+
+function showSelfCheck(i) {
+  const sc = document.getElementById('sc-' + i);
+  sc.classList.add('show');
+  sc.innerHTML = `
+    <div class="sc-label">How did you do on this one?</div>
+    <div class="sc-btns">
+      <button class="sc-btn sc-got"   id="sc-${i}-got"    onclick="setSC(${i},'got')">✓ Got it</button>
+      <button class="sc-btn sc-almost" id="sc-${i}-almost" onclick="setSC(${i},'almost')">~ Almost</button>
+      <button class="sc-btn sc-need"  id="sc-${i}-need"   onclick="setSC(${i},'need')">✗ Need more practice</button>
+    </div>`;
+}
+
+function setSC(i, val) {
+  if (selfChecks[i] !== null) return;
+  selfChecks[i] = val;
+  document.getElementById(`sc-${i}-got`).classList.toggle('chosen', val === 'got');
+  document.getElementById(`sc-${i}-almost`).classList.toggle('chosen', val === 'almost');
+  document.getElementById(`sc-${i}-need`).classList.toggle('chosen', val === 'need');
+  completed++;
+  updateProgress();
+  if (completed === PROBLEMS.length) setTimeout(showResults, 600);
+}
+
+function updateProgress() {
+  const pct = (completed / PROBLEMS.length) * 100;
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progCount').textContent = `${completed} / ${PROBLEMS.length}`;
+}
+
+function showResults() {
+  document.getElementById('problemsSection').style.display = 'none';
+  const got    = selfChecks.filter(s => s === 'got').length;
+  const almost = selfChecks.filter(s => s === 'almost').length;
+  const need   = selfChecks.filter(s => s === 'need').length;
+  document.getElementById('resGot').textContent    = got;
+  document.getElementById('resAlmost').textContent = almost;
+  document.getElementById('resNeed').textContent   = need;
+  let msg = '';
+  if (got === 6) msg = 'Perfect recall — you\'re ready for Diagnostic D.';
+  else if (got + almost >= 4) msg = 'Strong work. Review the ones you marked "almost" using the identity sheet.';
+  else msg = 'Keep practicing — open the reference, work through the steps again, and try once more.';
+  document.getElementById('resSub').textContent = msg;
+  document.getElementById('resultsScreen').classList.add('show');
+}
+
+function resetAll() {
+  stepIndex = [0,0,0,0,0,0];
+  selfChecks = [null,null,null,null,null,null];
+  completed = 0;
+  updateProgress();
+  PROBLEMS.forEach((_,i) => {
+    document.getElementById('steps-' + i).innerHTML = '';
+    document.getElementById('steps-' + i).classList.remove('show');
+    document.getElementById('hint-' + i).classList.remove('show');
+    document.getElementById('sc-' + i).classList.remove('show');
+    document.getElementById('sc-' + i).innerHTML = '';
+    const btn = document.getElementById('step-btn-' + i);
+    btn.textContent = 'Show Step 1 →';
+    btn.disabled = false;
+  });
+  document.getElementById('problemsSection').style.display = 'block';
+  document.getElementById('resultsScreen').classList.remove('show');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
